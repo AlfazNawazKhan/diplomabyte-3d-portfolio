@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>DiplomaByte — ২০২২ প্রবিধান ত্রিমাত্রিক স্মার্ট লার্নিং পোর্টফোলিও</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: deep oceanic slate steps (Aurora) */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Semantic */
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Fonts -- Noto Sans Bengali listed first for Bangla script */
+      --font-headline: 'Noto Sans Bengali', 'Instrument Sans', sans-serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Geist Mono', monospace;
+      --font-mono-num: 'Geist Mono', 'Noto Sans Bengali', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --hero-glow: radial-gradient(circle at 75% 22%, rgba(99, 199, 214, 0.10), transparent 52%);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Type scale -- Narrative */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Navigation Header */
+    .site-header {
+      border-bottom: var(--hairline);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-title {
+      font-family: 'Instrument Sans', var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .brand-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--surface-container);
+    }
+
+    /* Typography helpers */
+    .title-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      font-size: var(--body-size);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      display: inline-block;
+    }
+    .accent-cyan { color: var(--primary); }
+    .accent-sage { color: var(--tertiary); }
+    .mono-num {
+      font-family: var(--font-mono-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Aurora Panels & Wells */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Status chips */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .cyan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .amber-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-pill:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-pill.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Hero Section with Three.js 3D Stage */
+    .hero-section {
+      background-image: var(--hero-glow);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .metric-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* 3D Stage Container */
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .three-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      height: 440px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      cursor: grab;
+    }
+    .three-viewport:active { cursor: grabbing; }
+    .three-viewport canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .stage-hud-top {
+      position: absolute;
+      top: var(--space-md);
+      left: var(--space-md);
+      right: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: var(--space-sm);
+    }
+    .stage-hint {
+      background: color-mix(in srgb, var(--surface-container) 88%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .node-inspector {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .node-inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .node-inspector-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 0;
+    }
+    .node-inspector-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+
+    /* 6 Studio Modules Asymmetric Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .module-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .module-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .module-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded);
+      background: var(--cyan-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .module-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .module-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+    .module-benefit {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* 3D Portfolio Showcase Section */
+    .portfolio-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .portfolio-3d-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .three-portfolio-viewport {
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .three-portfolio-viewport:active { cursor: grabbing; }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .portfolio-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .portfolio-item {
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .portfolio-item:hover {
+      border-color: var(--outline);
+    }
+    .portfolio-item.selected {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, var(--primary-container) 0%, var(--surface-container-low) 100%);
+    }
+    .portfolio-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .portfolio-item h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .portfolio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-item {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Sandbox */
+    .sandbox-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .sandbox-panel {
+      display: none;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .sandbox-panel.active {
+      display: grid;
+    }
+    .flashcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .flashcard-box {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+    .flashcard-q {
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .flashcard-a {
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      display: none;
+    }
+    .flashcard-a.visible { display: block; }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .explain-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .explain-output {
+      min-height: 150px;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Quiz Stage */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.98rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .quiz-option.correct {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Mindmap Explorer */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-tree {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mindmap-root {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .mindmap-branches {
+      display: grid;
+      gap: var(--space-sm);
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--outline);
+    }
+    .mindmap-node-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .mindmap-node-btn:hover, .mindmap-node-btn.active {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    /* Audio Overview Simulator */
+    .audio-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .waveform-canvas {
+      width: 100%;
+      height: 110px;
+      min-height: 110px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: block;
+    }
+    .transcript-feed {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .transcript-line {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      font-size: 0.94rem;
+    }
+    .transcript-line.active-line {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Cognitive Science & Chart Section */
+    .science-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .science-cards {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-box {
+      min-height: 330px;
+      height: 330px;
+      position: relative;
+      width: 100%;
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .comparison-table th, .comparison-table td {
+      text-align: left;
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .comparison-table th {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Story & Workflow */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .timeline-list {
+      display: grid;
+      gap: var(--space-md);
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-lg);
+    }
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .step-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      font-family: var(--font-mono-num);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Copy URL bar */
+    .access-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .copy-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-wrap {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-wrap label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .readonly-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      font-family: var(--font-mono-num);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .copy-feedback {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+      background-color: var(--surface-container-low);
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .footer-meta {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      margin: 0;
+      max-width: 75ch;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .hero-section,
+      .portfolio-layout,
+      .flashcard-stage,
+      .mindmap-grid,
+      .audio-sim-grid,
+      .science-grid,
+      .story-grid,
+      .access-banner {
+        grid-template-columns: 1fr;
+      }
+      .three-viewport {
+        min-height: 360px;
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-section { padding: var(--space-lg); }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .three-viewport {
+        min-height: 310px;
+        height: 310px;
+      }
+      .three-portfolio-viewport {
+        min-height: 290px;
+        height: 290px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-title">DiplomaByte</span>
+        <span class="brand-subtitle">২০২২ প্রবিধান · কম্পিউটার ডিপার্টমেন্ট · NotebookLM স্টাডি পোর্টফোলিও</span>
+      </div>
+      <nav class="nav-links" aria-label="প্রধান নেভিগেশন">
+        <a class="nav-link" href="#architecture">থ্রিডি ইকোসিস্টেম</a>
+        <a class="nav-link" href="#portfolio">বিষয় পোর্টফোলিও</a>
+        <a class="nav-link" href="#sandbox">লাইভ ডেমো</a>
+        <a class="nav-link" href="#science">বৈজ্ঞানিক ভিত্তি</a>
+        <a class="nav-link" href="#story">উৎপত্তি ও অ্যাক্সেস</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. HERO + INTERACTIVE THREE.JS 3D STAGE -->
+    <section id="architecture" class="hero-section" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <div>
+          <span class="cyan-chip">Google NotebookLM ভিত্তিক স্মার্ট এডটেক প্ল্যাটফর্ম</span>
+        </div>
+        <h1 id="hero-heading" class="title-display">
+          ঘণ্টার পর ঘণ্টা না পড়েও <span class="accent-cyan">স্মার্টলি</span> আয়ত্ত করুন পুরো প্রবিধান
+        </h1>
+        <p class="section-lede">
+          ডিপ্লোমা ইন ইঞ্জিনিয়ারিং (কম্পিউটার ডিপার্টমেন্ট)-এর ২০২২ প্রবিধানের সিলেবাস অনুযায়ী সাজানো রেডিমেড অডিও ওভারভিউ, ভিডিও ব্যাখ্যা, মাইন্ডম্যাপ, ফ্ল্যাশকার্ড এবং কুইজ। সিলেবাসের বাইরের কোনো বাড়তি তথ্য নয়—প্রতিটি উত্তর সরাসরি নির্ধারিত বই ও নোটের আলোকে গ্রাউন্ডেড।
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>নোটবুক পোর্টফোলিও দেখুন</span>
+          </a>
+          <a href="#sandbox" class="btn btn-secondary">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>ফ্ল্যাশকার্ড ও মাইন্ডম্যাপ পরখ করুন</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-tile">
+            <span class="data-label">কারিকুলাম ভিত্তি</span>
+            <span class="metric-value mono-num">২০২২</span>
+            <span class="metric-delta">প্রবিধান অনুযায়ী সাজানো</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">স্টুডিও মডিউল</span>
+            <span class="metric-value mono-num">৬টি</span>
+            <span class="metric-delta">আগেই প্রস্তুতকৃত কনটেন্ট</span>
+          </div>
+          <div class="metric-tile">
+            <span class="data-label">অ্যাক্সেস ধরন</span>
+            <span class="metric-value">ভিউয়ার</span>
+            <span class="metric-delta">কোনো সোর্স আপলোডের ঝামেলা নেই</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-wrapper">
+        <div id="three-hero-viewport" class="three-viewport" aria-label="DiplomaByte ত্রিমাত্রিক নলেজ কনস্টেলেশন মডেল">
+          <div class="stage-hud-top">
+            <span class="stage-hint">মাউস বা আঙুল দিয়ে ঘোরান · নোডে ক্লিক করে বিবরণ দেখুন</span>
+            <span id="hero-camera-mode" class="status-chip">পূর্ণাঙ্গ ৩ডি দৃশ্য</span>
+          </div>
+        </div>
+
+        <div class="stage-controls" role="group" aria-label="থ্রিডি ক্যামেরা নিয়ন্ত্রণ">
+          <button type="button" class="btn-pill active" id="cam-btn-all" onclick="setHeroCameraPreset('all', this)">সম্পূর্ণ সিস্টেম</button>
+          <button type="button" class="btn-pill" id="cam-btn-audio" onclick="setHeroCameraPreset('audio', this)">অডিও ও ভিডিও</button>
+          <button type="button" class="btn-pill" id="cam-btn-active" onclick="setHeroCameraPreset('active', this)">ফ্ল্যাশকার্ড ও কুইজ</button>
+          <button type="button" class="btn-pill" id="cam-btn-visual" onclick="setHeroCameraPreset('visual', this)">মাইন্ডম্যাপ ও ইনফোগ্রাফিক</button>
+          <button type="button" class="btn-pill" id="cam-btn-spin" onclick="toggleHeroSpin(this)">অটো-ঘূর্ণন: চালু</button>
+        </div>
+
+        <div class="well node-inspector" id="hero-node-inspector" aria-live="polite">
+          <div class="node-inspector-head">
+            <h2 class="node-inspector-title" id="inspector-title">কেন্দ্রীয় কোর: ২০২২ প্রবিধান নলেজ বেস</h2>
+            <span class="cyan-chip" id="inspector-tag">গ্রাউন্ডেড এআই ইঞ্জিন</span>
+          </div>
+          <p class="node-inspector-desc" id="inspector-desc">
+            বইয়ের পিডিএফ, ক্লাস নোট ও পাওয়ারপয়েন্ট স্লাইড যাচাই করে NotebookLM-এ আপলোড করা হয়েছে। সাধারণ চ্যাটবটের মতো কাল্পনিক উত্তর না দিয়ে কেবল সিলেবাসের ভেতর থেকেই নির্ভুল উত্তর ও স্টুডিও কনটেন্ট তৈরি করে।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIX STUDIO MODULES -->
+    <section class="section-block reveal" aria-labelledby="modules-heading">
+      <div class="section-header">
+        <span class="data-label">আগে থেকেই প্রস্তুতকৃত স্টুডিও সুবিধা</span>
+        <h2 id="modules-heading" class="section-title">শিক্ষার্থীদের নিজে কিছু বানাতে হবে না—প্রতিটি নোটবুকে যা যা থাকছে</h2>
+        <p class="section-lede">
+          নিরাপত্তা ও সহজ ব্যবহারের জন্য প্রতিটি ফ্রি এবং পেইড নোটবুকে দেওয়া হয় ভিউয়ার অ্যাক্সেস, যেখানে অধ্যায়ভিত্তিক সবগুলো শেখার উপকরণ আগে থেকেই তৈরি করা আছে।
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="headphones" aria-hidden="true"></i></div>
+            <span class="cyan-chip">Deep Dive · Debate</span>
+          </div>
+          <h3>অডিও ওভারভিউ</h3>
+          <p>
+            পড়তে ইচ্ছা না করলে বা বাসে-রাস্তায় চলার সময় অডিও বুকের মতো করে শোনা যায়। কোনো বিষয়ে গভীর আলোচনা (Deep Dive) এবং দুটি ভিন্ন দৃষ্টিভঙ্গির প্রাণবন্ত বিতর্ক (Debate)—উভয় ফরম্যাটেই উপলব্ধ।
+          </p>
+          <span class="module-benefit">দৃষ্টান্ত: এক্সিস্টেন্স ডিপেন্ডেন্সি নিয়ে বিতর্ক ও লাইব্রেরি ডাটাবেস ডিজাইন</span>
+        </article>
+
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="clapperboard" aria-hidden="true"></i></div>
+            <span class="cyan-chip">সচিত্র ব্যাখ্যা</span>
+          </div>
+          <h3>ভিডিও ওভারভিউ</h3>
+          <p>
+            জটিল টেকনিক্যাল বিষয়গুলোকে চিত্র ও বর্ণনার সমন্বয়ে উপস্থাপন করা সংক্ষিপ্ত এক্সপ্লেইনার ভিডিও। ভিজ্যুয়াল শিক্ষার্থীদের জন্য কঠিন টপিক কয়েক মিনিটেই পরিষ্কার করে দেয়।
+          </p>
+          <span class="module-benefit">ফ্রি নোটবুকের ভিডিও ইউটিউব ও ফেসবুকেও উন্মুক্ত থাকে</span>
+        </article>
+
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="layers" aria-hidden="true"></i></div>
+            <span class="status-chip">EXPLAIN যুক্ত</span>
+          </div>
+          <h3>ফ্ল্যাশকার্ড</h3>
+          <p>
+            অতি সংক্ষিপ্ত প্রশ্ন ও উত্তরের মাধ্যমে দ্রুত ঝালাই করে নেওয়ার মাধ্যম। কোনো প্রশ্নের উত্তর বুঝতে অসুবিধা হলে সরাসরি EXPLAIN অপশনে ক্লিক করলেই এআই সিলেবাসের আলোকে তাৎক্ষণিক ব্যাখ্যা দেয়।
+          </p>
+          <span class="module-benefit">নিয়মিত অনুশীলনের মাধ্যমে অ্যাটমিসিটি ও কোর সংজ্ঞা আয়ত্ত</span>
+        </article>
+
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="check-circle-2" aria-hidden="true"></i></div>
+            <span class="status-chip">স্কোর ও হিন্ট</span>
+          </div>
+          <h3>কুইজ ও সেলফ-টেস্ট</h3>
+          <p>
+            ক্লাসের কুইজ টেস্টের প্রস্তুতির জন্য অত্যন্ত কার্যকর। ভুল উত্তর দিলে সঠিক উত্তর দেখিয়ে দেয়, হিন্ট দেয় এবং এখানেও EXPLAIN বাটন চেপে বিস্তারিত কারণ জানা যায়।
+          </p>
+          <span class="module-benefit">পরীক্ষার শেষে মোট স্কোর দেখে দুর্বল জায়গা চিহ্নিত করা যায়</span>
+        </article>
+
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="network" aria-hidden="true"></i></div>
+            <span class="amber-chip">দ্রুত রিভিশন</span>
+          </div>
+          <h3>ইন্টারঅ্যাক্টিভ মাইন্ডম্যাপ</h3>
+          <p>
+            পরীক্ষার আগের রাতে পুরো অধ্যায় এক নজরে রিভিশন দেওয়ার জন্য শাখা-প্রশাখাযুক্ত নকশা। কোনো টপিক বা সাব-টপিকে ক্লিক করলেই সাথে সাথে চ্যাটে তার প্রাসঙ্গিক উত্তর চলে আসে।
+          </p>
+          <span class="module-benefit">সিলেবাসের বাইরের কোনো অপ্রাসঙ্গিক তথ্য বা ফ্লাফিং নেই</span>
+        </article>
+
+        <article class="panel module-card">
+          <div class="module-top">
+            <div class="module-icon-box"><i data-lucide="file-sliders" aria-hidden="true"></i></div>
+            <span class="cyan-chip">PDF · PowerPoint</span>
+          </div>
+          <h3>ইনফোগ্রাফিক ও স্লাইড ডেক</h3>
+          <p>
+            DDL বনাম DML-এর মতো তুলনামূলক বিষয়গুলো সাজানো ইনফোগ্রাফিকে পাওয়া যায় এবং ড্রাইভ লিংক থেকে ডাউনলোড করা যায়। অধ্যায়ভিত্তিক স্লাইড মোবাইলে PDF এবং ল্যাপটপে PDF ও PowerPoint উভয়ভাবেই ডাউনলোডযোগ্য।
+          </p>
+          <span class="module-benefit">শিক্ষার্থীদের পাশাপাশি শিক্ষকদের পাঠদানের ক্ষেত্রেও সহায়ক</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 3D PORTFOLIO SHOWCASE -->
+    <section id="portfolio" class="section-block reveal" aria-labelledby="portfolio-heading">
+      <div class="section-header">
+        <span class="data-label">সেমিস্টার ও বিষয়ভিত্তিক নোটবুক সংগ্রহ</span>
+        <h2 id="portfolio-heading" class="section-title">ত্রিমাত্রিক নোটবুক পোর্টফোলিও: প্রতিটি বিষয়ের ভেতর কী রয়েছে</h2>
+        <p class="section-lede">
+          যেকোনো একটি নোটবুক নির্বাচন করে তার থ্রিডি আর্কিটেকচার ঘুরিয়ে দেখুন এবং সেমিস্টারভিত্তিক অন্তর্ভুক্ত অধ্যায় ও রিসোর্স তালিকা পরীক্ষা করুন।
+        </p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="নোটবুক ফিল্টার">
+        <button type="button" class="btn-pill active" onclick="filterPortfolio('all', this)">সকল নোটবুক</button>
+        <button type="button" class="btn-pill" onclick="filterPortfolio('free', this)">ফ্রি নোটবুক</button>
+        <button type="button" class="btn-pill" onclick="filterPortfolio('6th', this)">৬ষ্ঠ সেমিস্টার</button>
+        <button type="button" class="btn-pill" onclick="filterPortfolio('7th', this)">৭ম সেমিস্টার</button>
+        <button type="button" class="btn-pill" onclick="filterPortfolio('nondept', this)">নন-ডিপার্টমেন্টাল</button>
+      </div>
+
+      <div class="portfolio-layout">
+        <div class="panel portfolio-3d-panel">
+          <div id="three-portfolio-viewport" class="three-portfolio-viewport" aria-label="নির্বাচিত নোটবুকের ত্রিমাত্রিক মডেল">
+            <div class="stage-hud-top">
+              <span class="stage-hint">ড্র্যাগ করে ৩৬০ ডিগ্রি দেখুন</span>
+              <span id="p3d-badge" class="status-chip">৬ষ্ঠ সেমিস্টার · ফ্রি</span>
+            </div>
+          </div>
+
+          <div class="well">
+            <span class="data-label" id="p3d-sublabel">নির্বাচিত নোটবুকের বিবরণ</span>
+            <h3 id="p3d-title" style="margin: var(--space-xs) 0; color: var(--on-surface);">ডাটাবেজ ম্যানেজমেন্ট সিস্টেম (DBMS)</h3>
+            <p id="p3d-summary" style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+              ৬ মাসের সাবস্ক্রিপশনের সমতুল্য ১,০০০ টাকা মূল্যের এই পূর্ণাঙ্গ নোটবুকটি শিক্ষার্থীদের ব্যবহারের জন্য সম্পূর্ণ ফ্রি দেওয়া হয়েছে।
+            </p>
+            <div class="portfolio-tags" id="p3d-features"></div>
+          </div>
+        </div>
+
+        <div class="portfolio-list" id="portfolio-list" role="list">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE LIVE STUDY SANDBOX -->
+    <section id="sandbox" class="section-block reveal" aria-labelledby="sandbox-heading">
+      <div class="section-header">
+        <span class="data-label">ইন্টারঅ্যাক্টিভ অভিজ্ঞতা</span>
+        <h2 id="sandbox-heading" class="section-title">ভিউয়ার অ্যাক্সেসে নোটবুক ঠিক কীভাবে কাজ করে—সরাসরি পরীক্ষা করুন</h2>
+        <p class="section-lede">
+          ডাটাবেজ ম্যানেজমেন্ট সিস্টেম ও ২০২২ প্রবিধানের প্রকৃত প্রশ্ন ও কনসেপ্ট ব্যবহার করে ফ্ল্যাশকার্ড, কুইজ, মাইন্ডম্যাপ এবং অডিও ওভারভিউ মোড চালিয়ে দেখুন।
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="sandbox-tabs" role="tablist" aria-label="স্টুডিও টুল ডেমো">
+          <button type="button" class="btn-pill active" role="tab" aria-selected="true" onclick="switchSandboxTab('flashcards', this)">ফ্ল্যাশকার্ড ও EXPLAIN</button>
+          <button type="button" class="btn-pill" role="tab" aria-selected="false" onclick="switchSandboxTab('quiz', this)">কুইজ প্র্যাকটিস</button>
+          <button type="button" class="btn-pill" role="tab" aria-selected="false" onclick="switchSandboxTab('mindmap', this)">মাইন্ডম্যাপ ও চ্যাট</button>
+          <button type="button" class="btn-pill" role="tab" aria-selected="false" onclick="switchSandboxTab('audio', this)">অডিও ওভারভিউ (Deep Dive / Debate)</button>
+        </div>
+
+        <!-- TAB 1: FLASHCARDS -->
+        <div id="tab-flashcards" class="sandbox-panel active" role="tabpanel">
+          <div class="flashcard-stage">
+            <div class="flashcard-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="cyan-chip" id="fc-counter">কার্ড ১ / ৩</span>
+                <span class="data-label" id="fc-score-label">আয়ত্ত হয়েছে: ০ · পুনরায় দেখা বাকি: ০</span>
+              </div>
+              <div>
+                <p class="flashcard-q" id="fc-question"></p>
+              </div>
+              <div class="flashcard-a" id="fc-answer-box">
+                <strong style="color: var(--tertiary);">উত্তর:</strong>
+                <span id="fc-answer-text"></span>
+              </div>
+              <div class="flashcard-actions">
+                <button type="button" class="btn btn-primary" onclick="toggleFlashcardAnswer()">উত্তর দেখুন</button>
+                <button type="button" class="btn btn-secondary" onclick="markFlashcard(true)">পেরেছি (Got it)</button>
+                <button type="button" class="btn btn-secondary" onclick="markFlashcard(false)">মিস করেছি (Missed it)</button>
+                <button type="button" class="btn-pill" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+              </div>
+            </div>
+
+            <div class="well explain-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="status-chip">সিলেবাস-গ্রাউন্ডেড EXPLAIN</span>
+                <button type="button" class="btn btn-primary" onclick="triggerFlashcardExplain()">EXPLAIN ব্যাখ্যা দেখুন</button>
+              </div>
+              <div class="explain-output" id="fc-explain-output" aria-live="polite">
+                কোনো ফ্ল্যাশকার্ডের উত্তর না বুঝলে উপরের "EXPLAIN ব্যাখ্যা দেখুন" বাটনে চাপ দিন—এআই প্রবিধানের নির্ধারিত সোর্স থেকেই সহজ ব্যাখ্যা দেখাবে।
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: QUIZ -->
+        <div id="tab-quiz" class="sandbox-panel" role="tabpanel">
+          <div class="flashcard-stage">
+            <div class="well" style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="cyan-chip" id="quiz-progress">প্রশ্ন ১ / ৩</span>
+                <span class="status-chip" id="quiz-score">সঠিক স্কোর: ০</span>
+              </div>
+              <p class="flashcard-q" id="quiz-question"></p>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn-pill" onclick="showQuizHint()">হিন্ট দেখুন</button>
+                <button type="button" class="btn-pill" onclick="nextQuizQuestion()">পরবর্তী প্রশ্ন</button>
+                <button type="button" class="btn-pill" onclick="resetQuizDemo()">কুইজ রিসেট করুন</button>
+              </div>
+              <div id="quiz-hint-box" style="color: var(--data-3); font-size: var(--label-size); display: none;"></div>
+            </div>
+
+            <div class="well explain-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="status-chip">কুইজ এক্সপ্লেইনার</span>
+                <button type="button" class="btn btn-primary" onclick="triggerQuizExplain()">EXPLAIN অপশন</button>
+              </div>
+              <div class="explain-output" id="quiz-explain-output" aria-live="polite">
+                সঠিক বা ভুল যেকোনো অপশন নির্বাচনের পর EXPLAIN অপশনে ক্লিক করলে উত্তরের পেছনের মূল যুক্তি ও সিলেবাস রেফারেন্স দেখতে পাবেন।
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MINDMAP -->
+        <div id="tab-mindmap" class="sandbox-panel" role="tabpanel">
+          <div class="mindmap-grid">
+            <div class="mindmap-tree">
+              <div class="mindmap-root">ডাটাবেজ ম্যানেজমেন্ট সিস্টেম (৬ষ্ঠ সেমিস্টার · ২০২২ প্রবিধান)</div>
+              <div class="mindmap-branches">
+                <button type="button" class="mindmap-node-btn active" onclick="selectMindmapNode('storage', this)">
+                  <span>১. Physical Storage Media</span>
+                  <span class="data-label">চ্যাট প্রিভিউ</span>
+                </button>
+                <button type="button" class="mindmap-node-btn" onclick="selectMindmapNode('dependency', this)">
+                  <span>২. Existence Dependency (অস্তিত্বের নির্ভরশীলতা)</span>
+                  <span class="data-label">চ্যাট প্রিভিউ</span>
+                </button>
+                <button type="button" class="mindmap-node-btn" onclick="selectMindmapNode('ddldml', this)">
+                  <span>৩. DDL বনাম DML কমান্ড কাঠামো</span>
+                  <span class="data-label">চ্যাট প্রিভিউ</span>
+                </button>
+                <button type="button" class="mindmap-node-btn" onclick="selectMindmapNode('datamodel', this)">
+                  <span>৪. Data Model ও ER ডায়াগ্রাম</span>
+                  <span class="data-label">চ্যাট প্রিভিউ</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="well explain-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="cyan-chip" id="mm-chat-topic">নির্বাচিত টপিক: Physical Storage Media</span>
+                <span class="status-chip">সোর্স-ভিত্তিক চ্যাট</span>
+              </div>
+              <div id="mm-chat-response" style="color: var(--on-surface); font-size: 0.96rem;" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: AUDIO OVERVIEW -->
+        <div id="tab-audio" class="sandbox-panel" role="tabpanel">
+          <div class="audio-sim-grid">
+            <div class="well" style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; align-items: center;">
+                <span class="cyan-chip" id="audio-mode-label">ফরম্যাট: Debate (বিতর্ক)</span>
+                <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                  <button type="button" class="btn-pill active" id="btn-mode-debate" onclick="setAudioMode('debate', this)">Debate</button>
+                  <button type="button" class="btn-pill" id="btn-mode-deep" onclick="setAudioMode('deep', this)">Deep Dive</button>
+                </div>
+              </div>
+              <canvas id="audio-waveform" class="waveform-canvas" aria-label="অডিও ওভারভিউ ওয়েভফর্ম"></canvas>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" id="btn-audio-play" onclick="toggleAudioSim()">
+                  <i data-lucide="play" aria-hidden="true"></i>
+                  <span>অডিও প্রিভিউ চালান</span>
+                </button>
+                <span class="data-label mono-num" id="audio-timer">লাইন ১ / ৩</span>
+              </div>
+            </div>
+
+            <div class="transcript-feed" id="audio-transcript-feed" aria-live="polite">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COGNITIVE SCIENCE & DATA VISUALIZATION -->
+    <section id="science" class="section-block reveal" aria-labelledby="science-heading">
+      <div class="section-header">
+        <span class="data-label">কগনিটিভ সাইকোলজি ও বিশ্ববিদ্যালয় পর্যায়ের গবেষণা</span>
+        <h2 id="science-heading" class="section-title">কেন ফ্ল্যাশকার্ড, মাইন্ডম্যাপ ও ইনফোগ্রাফিক সাধারণ পড়ার চেয়ে বেশি মনে থাকে</h2>
+        <p class="section-lede">
+          DiplomaByte-এর প্রতিটি স্টুডিও ফরম্যাট কেবল দেখতে সুন্দর নয়—এগুলো সক্রিয় পুনরুদ্ধার (Active Recall), ডুয়াল কোডিং এবং কগনিটিভ লোড তত্ত্বের বৈজ্ঞানিক নীতির ওপর প্রতিষ্ঠিত।
+        </p>
+      </div>
+
+      <div class="science-grid">
+        <div class="science-cards">
+          <article class="panel">
+            <h3 style="margin: 0 0 var(--space-xs) 0; color: var(--primary);">১. অ্যাক্টিভ রিকল, টেস্টিং এফেক্ট ও মেটাকগনিশন</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.96rem;">
+              বই বারবার রিডিং পড়ার চেয়ে ফ্ল্যাশকার্ড ও কুইজের মাধ্যমে মস্তিষ্ক থেকে তথ্য টেনে বের করার প্রক্রিয়া (Active Recall) স্নায়ুসংযোগকে শক্তিশালী করে। Spaced Repetition ও তাৎক্ষণিক ফিডব্যাক শিক্ষার্থীকে বুঝতে সাহায্য করে কোন অংশটি তার দুর্বল।
+            </p>
+          </article>
+
+          <article class="panel">
+            <h3 style="margin: 0 0 var(--space-xs) 0; color: var(--tertiary);">২. ডুয়াল কোডিং ও কগনিটিভ লোড হ্রাস</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.96rem;">
+              মাইন্ডম্যাপ ও ইনফোগ্রাফিক শব্দ এবং চিত্র—উভয় চ্যানেলে তথ্য সংরক্ষণ করে (Dual Coding)। জটিল অধ্যায়কে ছোট শাখায় ভাগ করায় (Chunking) ওয়ার্কিং মেমোরির ওপর চাপ কমে এবং পরীক্ষার আগে সম্পূর্ণ মানসিক মানচিত্র তৈরি হয়।
+            </p>
+          </article>
+
+          <article class="panel">
+            <h3 style="margin: 0 0 var(--space-xs) 0; color: var(--data-3);">৩. আন্তর্জাতিক শিক্ষাবিষয়ক গবেষণার সমর্থন</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.96rem;">
+              Universitas Subang, Syekh Yusuf Islamic University, জাজান বিশ্ববিদ্যালয়, Government College University Faisalabad এবং Mustansiriyah University-র গবেষণায় দেখা গেছে, ইনফোগ্রাফিক ও কনসেপ্ট ম্যাপ পড়ার বোধগম্যতা, নিজ উদ্যোগে শেখার দক্ষতা ও পরীক্ষার ফলাফল বাড়ায়।
+            </p>
+          </article>
+        </div>
+
+        <div class="panel" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="data-label">শেখার মাধ্যম অনুযায়ী তথ্য ধারণের অনুপাত</span>
+            <h3 style="margin: var(--space-xs) 0 0 0;">বহুমাত্রিক অনুশীলন বনাম শুধু পাঠ</h3>
+          </div>
+          <div class="chart-box">
+            <canvas id="retention-chart" aria-label="শেখার মাধ্যম অনুযায়ী তথ্য ধারণের তুলনামূলক চার্ট"></canvas>
+          </div>
+          <span class="data-label">সূত্র: প্রদত্ত NotebookLM শিক্ষা-বিজ্ঞান ও ডিপ্লোমা-বাইট ভিডিও ট্রান্সক্রিপ্ট বিশ্লেষণ</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin: 0 0 var(--space-md) 0;">প্রথাগত পাঠ্যবই বনাম DiplomaByte-এর ৩-ধাপ পদ্ধতি</h3>
+        <div style="overflow-x: auto;">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>তুলনামূলক দিক</th>
+                <th>প্রথাগত নোট বা সাধারণ সার্চ</th>
+                <th>DiplomaByte (NotebookLM + ২০২২ প্রবিধান)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>উৎসের নির্ভরযোগ্যতা</td>
+                <td>অসম্পূর্ণ ছবি বা সিলেবাস-বহির্ভূত তথ্য</td>
+                <td style="color: var(--tertiary);">যাচাইকৃত ২০২২ প্রবিধান ও ক্লাস নোট-ভিত্তিক</td>
+              </tr>
+              <tr>
+                <td>শেখার মাধ্যম</td>
+                <td>একঘেয়ে দীর্ঘ প্যারাগ্রাফ</td>
+                <td style="color: var(--primary);">অডিও, ভিডিও, মাইন্ডম্যাপ, ফ্ল্যাশকার্ড ও কুইজ</td>
+              </tr>
+              <tr>
+                <td>প্রশ্ন বা সন্দেহ সমাধান</td>
+                <td>খুঁজতে সপ্তাহে অনেক ঘণ্টা নষ্ট</td>
+                <td style="color: var(--tertiary);">EXPLAIN ও চ্যাটে তাৎক্ষণিক সোর্স-ভিত্তিক উত্তর</td>
+              </tr>
+              <tr>
+                <td>খরচ ও অ্যাক্সেস</td>
+                <td>ব্যয়বহুল গাইড বই ও কোচিং ফি</td>
+                <td style="color: var(--primary);">অধিকাংশ ফ্রি + প্রিমিয়ামে একবার বিকাশ পেমেন্ট</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORIGIN STORY & ACCESS WORKFLOW -->
+    <section id="story" class="section-block reveal" aria-labelledby="story-heading">
+      <div class="section-header">
+        <span class="data-label">একজন শিক্ষার্থীর উদ্যোগ থেকে সবার প্ল্যাটফর্ম</span>
+        <h2 id="story-heading" class="section-title">DiplomaByte-এর গল্প এবং ভিউয়ার অ্যাক্সেস নেওয়ার ৪ ধাপ</h2>
+        <p class="section-lede">
+          নভেম্বর ২০২৪-এ কম সময়ে কার্যকরভাবে পড়া মনে রাখার খোঁজ থেকেই জন্ম হয় DiplomaByte-এর, যাতে কম্পিউটার ডিপার্টমেন্টের প্রত্যেক শিক্ষার্থী দক্ষ ডিপ্লোমা ইঞ্জিনিয়ার হিসেবে গড়ে উঠতে পারে।
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <div class="panel">
+          <h3 style="margin: 0 0 var(--space-lg) 0;">যাত্রাপথের সময়রেখা</h3>
+          <div class="timeline-list">
+            <div class="timeline-item">
+              <span class="cyan-chip">নভেম্বর ২০২৪</span>
+              <strong>স্মার্ট স্টাডির সন্ধান ও পাওয়ারপয়েন্ট নোট</strong>
+              <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+                বাংলা মাধ্যমে কার্যকর স্টাডি কৌশল না পেয়ে ইংরেজি মাধ্যমের চ্যানেল থেকে ফ্ল্যাশকার্ড, মাইন্ডম্যাপ ও ইনফোগ্রাফিক ব্যবহারের বিজ্ঞান শেখা এবং চিত্রযুক্ত নোট তৈরি শুরু।
+              </p>
+            </div>
+            <div class="timeline-item">
+              <span class="status-chip">NotebookLM আবিষ্কার</span>
+              <strong>নিজস্ব নোট থেকে এক ক্লিকে স্টুডিও কনটেন্ট</strong>
+              <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+                বইয়ের পিডিএফ, ক্লাস নোট ও পাওয়ারপয়েন্ট স্লাইড সোর্স হিসেবে আপলোড করে অডিও, ভিডিও, মাইন্ডম্যাপ ও কুইজ তৈরির অসাধারণ ক্ষমতা প্রত্যক্ষ করা।
+              </p>
+            </div>
+            <div class="timeline-item">
+              <span class="amber-chip">DiplomaByte প্রতিষ্ঠা</span>
+              <strong>সহপাঠীদের জন্য প্রস্তুতকৃত নোটবুক শেয়ার</strong>
+              <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+                অনেকে নিজে নোটের ছবি তুলে আপলোড করতে আগ্রহী না হওয়ায় তৈরি করা সব নোটবুক সবার জন্য উন্মুক্ত করা হয়—কম্পিউটার ডিপার্টমেন্ট ছাড়াও অন্যান্য ডিপার্টমেন্টের জন্য ফ্রি নন-ডিপার্টমেন্টাল নোটবুক যুক্ত হয়।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="panel step-card">
+            <span class="step-num">০১</span>
+            <h3 style="margin: 0;">ওয়েবসাইটে প্রবেশ</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              ব্রাউজারে diplomabyte.vercel.app অথবা sites.google.com/view/DiplomaByte লিখে আপনার সেমিস্টার ও বিষয় নির্বাচন করুন।
+            </p>
+          </div>
+          <div class="panel step-card">
+            <span class="step-num">০২</span>
+            <h3 style="margin: 0;">ফ্রি নোটবুক যাচাই</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              শুরুতেই DBMS বা নন-ডিপার্টমেন্টাল ফ্রি নোটবুক ব্যবহার করে অডিও, মাইন্ডম্যাপ ও ফ্ল্যাশকার্ডের মান নিজের চোখে দেখে নিন।
+            </p>
+          </div>
+          <div class="panel step-card">
+            <span class="step-num">০৩</span>
+            <h3 style="margin: 0;">এককালীন বিকাশ পেমেন্ট</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              প্রিমিয়াম নোটবুকের জন্য কোনো মাসিক ফি নেই—বিকাশে (bKash) একবার পেমেন্ট করে ট্রানজেকশন আইডি ও আপনার Gmail ঠিকানা পাঠিয়ে দিন।
+            </p>
+          </div>
+          <div class="panel step-card">
+            <span class="step-num">০৪</span>
+            <h3 style="margin: 0;">সকল ডিভাইসে অ্যাক্সেস</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              অ্যাক্সেস অনুমোদনের পর আপনার Google Drive-এর "Shared with me" অংশ থেকে মোবাইল, ট্যাব বা ল্যাপটপে যেকোনো সময় পড়াশোনা করুন।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Website Address Copy Bar (Plain text + clipboard button, no external href) -->
+      <div class="panel access-banner">
+        <div>
+          <span class="status-chip">নতুন ওয়েবসাইট ও সংরক্ষিত ঠিকানা</span>
+          <h3 style="margin: var(--space-sm) 0 var(--space-xs) 0;">DiplomaByte-এ সরাসরি প্রবেশের ঠিকানা</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.95rem;">
+            নিরাপত্তা ও সরাসরি ব্যবহারের সুবিধার্থে নিচের ঠিকানাটি কপি করে আপনার ব্রাউজারে খুলুন। প্রতিটি নোটবুকে সিলেবাসের বাইরে কোনো অপ্রয়োজনীয় তথ্য ছাড়াই তাৎক্ষণিক ভিউয়ার অ্যাক্সেস পাবেন।
+          </p>
+        </div>
+
+        <div class="copy-field-group">
+          <div class="copy-row">
+            <div class="input-wrap">
+              <label for="url-new">নতুন ওয়েবসাইট ঠিকানা</label>
+              <input id="url-new" class="readonly-input" type="text" value="diplomabyte.vercel.app" readonly>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="copyPlatformUrl('url-new')">কপি করুন</button>
+          </div>
+
+          <div class="copy-row">
+            <div class="input-wrap">
+              <label for="url-legacy">গুগল সাইটস ঠিকানা</label>
+              <input id="url-legacy" class="readonly-input" type="text" value="sites.google.com/view/DiplomaByte" readonly>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="copyPlatformUrl('url-legacy')">কপি করুন</button>
+          </div>
+
+          <span id="copy-status" class="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+        <strong style="font-family: 'Instrument Sans', var(--font-headline); color: var(--on-surface);">DiplomaByte · স্মার্টলি শিখুন, সময় বাঁচান</strong>
+        <span class="data-label">২০২২ প্রবিধান · কম্পিউটার ডিপার্টমেন্ট ও নন-ডিপার্টমেন্টাল নোটবুক</span>
+      </div>
+      <p class="footer-meta">
+        তথ্যসূত্র: DiplomaByte পরিচিতি ও প্রবিধান নির্দেশিকা (২০২২ প্রবিধান), প্রতিষ্ঠাতার উৎপত্তি নোট (নভেম্বর ২০২৪), Google NotebookLM টিউটোরিয়াল ও ডেমো ট্রান্সক্রিপ্ট, এবং সক্রিয় পুনরুদ্ধার (Active Retrieval), মাইন্ডম্যাপিং ও ইনফোগ্রাফিক শেখার কগনিটিভ সায়েন্স গবেষণাপত্র।
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Helper: Read CSS Tokens from :root so Three.js & Chart.js match theme
+    // =========================================================================
+    function getToken(name, fallback) {
+      try {
+        const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        return val || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    // =========================================================================
+    // Data grounded strictly in user sources (backtick template literals)
+    // =========================================================================
+    const HERO_NODES = {
+      core: {
+        title: `কেন্দ্রীয় কোর: ২০২২ প্রবিধান নলেজ বেস`,
+        tag: `সোর্স-গ্রাউন্ডেড ইঞ্জিন`,
+        desc: `বইয়ের পিডিএফ, ক্লাস নোট ও পাওয়ারপয়েন্ট স্লাইড যাচাই করে NotebookLM-এ আপলোড করা হয়েছে। সাধারণ চ্যাটবটের মতো কাল্পনিক উত্তর না দিয়ে কেবল ২০২২ প্রবিধানের সিলেবাসের ভেতর থেকেই নির্ভুল উত্তর দেয়।`
+      },
+      audio: {
+        title: `অডিও ওভারভিউ (Deep Dive ও Debate)`,
+        tag: `শ্রবণভিত্তিক শিক্ষা`,
+        desc: `বাসে বা অবসরে শোনার উপযোগী এআই পডকাস্ট। যেমন—অনলাইন লাইব্রেরি ডাটাবেস ডিজাইনের Deep Dive অথবা এক্সিস্টেন্স ডিপেন্ডেন্সি নিয়ে দুটি দৃষ্টিভঙ্গির Debate আলোচনা।`
+      },
+      video: {
+        title: `ভিডিও ওভারভিউ (সচিত্র ব্যাখ্যা)`,
+        tag: `দৃশ্যমান এক্সপ্লেইনার`,
+        desc: `কোনো কঠিন বিষয় বা প্রবিধানের টপিক না বুঝলে সচিত্র ও বর্ণনাযুক্ত সংক্ষিপ্ত ভিডিওর মাধ্যমে সহজ উপস্থাপনা।`
+      },
+      flashcards: {
+        title: `ফ্ল্যাশকার্ড ও EXPLAIN বাটন`,
+        tag: `Active Recall`,
+        desc: `অতি সংক্ষিপ্ত প্রশ্ন-উত্তরের মাধ্যমে পড়া ঝালাই, Got it / Missed it স্কোরিং এবং না বুঝলে EXPLAIN ক্লিক করে তাৎক্ষণিক সিলেবাস-ভিত্তিক ব্যাখ্যা।`
+      },
+      quiz: {
+        title: `কুইজ প্র্যাকটিস ও স্কোর কার্ড`,
+        tag: `Testing Effect`,
+        desc: `ক্লাস কুইজ টেস্টের প্রস্তুতির জন্য আদর্শ; ভুল উত্তরের কারণ, হিন্ট এবং প্রতিটি প্রশ্নের জন্য EXPLAIN সুবিধা।`
+      },
+      mindmap: {
+        title: `মাইন্ডম্যাপ ও দ্রুত রিভিশন`,
+        tag: `Dual Coding`,
+        desc: `পরীক্ষার আগের রাতে পুরো অধ্যায় এক নজরে দেখার জন্য শাখা-প্রশাখাযুক্ত নকশা। যেকোনো টপিকে ক্লিক করলেই চ্যাটে প্রাসঙ্গিক উত্তর লোড হয়।`
+      },
+      infographic: {
+        title: `ইনফোগ্রাফিক ও স্লাইড ডেক`,
+        tag: `ডাউনলোডযোগ্য রিসোর্স`,
+        desc: `DDL বনাম DML-এর মতো ভিজ্যুয়াল চার্ট ও অধ্যায়ভিত্তিক প্রেজেন্টেশন স্লাইড—ফোনে PDF এবং ল্যাপটপে PDF ও PowerPoint উভয় ফরম্যাটে ডাউনলোডযোগ্য।`
+      }
+    };
+
+    const PORTFOLIO_DATA = [
+      {
+        id: `dbms`,
+        category: `free 6th`,
+        semester: `৬ষ্ঠ সেমিস্টার · কম্পিউটার`,
+        badge: `ফ্রি অ্যাক্সেস (মূল্য ৳১,০০০)`,
+        title: `ডাটাবেজ ম্যানেজমেন্ট সিস্টেম (DBMS)`,
+        summary: `৬ মাসের সাবস্ক্রিপশনের সমতুল্য ১,০০০ টাকা মূল্যের এই পূর্ণাঙ্গ নোটবুকটি শিক্ষার্থীদের জন্য বর্তমানে সম্পূর্ণ ফ্রি উন্মুক্ত রাখা হয়েছে।`,
+        colorToken: `--primary`,
+        layerCount: 6,
+        features: [
+          `DDL বনাম DML ইনফোগ্রাফিক ও ড্রাইভ লিংক`,
+          `অ্যাটমিসিটি (Atomicity) ফ্ল্যাশকার্ড + EXPLAIN`,
+          `অস্তিত্বের নির্ভরশীলতা (Existence Dependency) Debate ও ভিডিও`,
+          `অনলাইন লাইব্রেরি সিস্টেম ডাটাবেস ডিজাইন Deep Dive`,
+          `Physical Storage Media ও Data Model মাইন্ডম্যাপ`,
+          `শিক্ষক ও শিক্ষার্থীদের জন্য ডাউনলোডযোগ্য স্লাইড`
+        ]
+      },
+      {
+        id: `cyber`,
+        category: `7th`,
+        semester: `৭ম সেমিস্টার · কম্পিউটার`,
+        badge: `ভিউয়ার অ্যাক্সেস`,
+        title: `সাইবার সিকিউরিটি অ্যান্ড ইথিক্স`,
+        summary: `সপ্তম সেমিস্টারের শিক্ষার্থীদের দ্রুত অধ্যায়ভিত্তিক রিভিশনের জন্য প্রতিটি চ্যাপ্টারের আলাদা মাইন্ডম্যাপ ও ইনফোগ্রাফিক সাজানো রয়েছে।`,
+        colorToken: `--tertiary`,
+        layerCount: 4,
+        features: [
+          `প্রতিটি অধ্যায়ের আলাদা মাইন্ডম্যাপ`,
+          `অধ্যায়ভিত্তিক ডাউনলোডযোগ্য ইনফোগ্রাফিক`,
+          `দ্রুত চ্যাট ও টপিক ক্লিক প্রিভিউ`,
+          `পরবর্তী আপডেটে ভিডিও ও পাওয়ারপয়েন্ট স্লাইড যুক্ত হচ্ছে`
+        ]
+      },
+      {
+        id: `core2022`,
+        category: `6th 7th`,
+        semester: `কম্পিউটার ডিপার্টমেন্ট · ২০২২ প্রবিধান`,
+        badge: `প্রিমিয়াম / ভিউয়ার`,
+        title: `কম্পিউটার টেকনোলজি কোর সাবজেক্টস`,
+        summary: `২০২২ প্রবিধানের নির্ধারিত সিলেবাস অনুসারে প্রোগ্রামিং, সিস্টেম ডিজাইন ও অন্যান্য মূল বিষয়ের সুসংগঠিত স্টুডিও নোটবুক।`,
+        colorToken: `--data-3`,
+        layerCount: 5,
+        features: [
+          `এককালীন বিকাশ পেমেন্ট, মাসিক কোনো ফি নেই`,
+          `সিলেবাসের বাইরে কোনো অপ্রয়োজনীয় তথ্য নয়`,
+          `অডিও ওভারভিউ, কুইজ, ফ্ল্যাশকার্ড ও মাইন্ডম্যাপ`,
+          `মোবাইল, ট্যাব ও ল্যাপটপ থেকে Google Drive অ্যাক্সেস`
+        ]
+      },
+      {
+        id: `nondept`,
+        category: `free nondept`,
+        semester: `সকল ডিপার্টমেন্টের জন্য`,
+        badge: `সম্পূর্ণ ফ্রি`,
+        title: `নন-ডিপার্টমেন্টাল বিষয়সমূহ`,
+        summary: `প্রতিষ্ঠাতার উদ্যোগে কম্পিউটার ডিপার্টমেন্ট ছাড়াও অন্যান্য ডিপার্টমেন্টের ভাই-বোনদের জন্য প্রয়োজনীয় নন-ডিপার্টমেন্টাল নোটবুক সবার জন্য উন্মুক্ত।`,
+        colorToken: `--data-4`,
+        layerCount: 3,
+        features: [
+          `সকল ডিপার্টমেন্টের শিক্ষার্থীর জন্য উন্মুক্ত`,
+          `অধ্যায়ভিত্তিক সারসংক্ষেপ ও মাইন্ডম্যাপ`,
+          `কুইজ ও ফ্ল্যাশকার্ড অনুশীলনের সুযোগ`,
+          `সম্পূর্ণ ফ্রি ভিউয়ার অ্যাক্সেস`
+        ]
+      }
+    ];
+
+    const FLASHCARDS = [
+      {
+        q: `ডাটাবেসের সম্পূর্ণ কোনো কাজে একটি লজিক্যাল ইউনিটকে কী বলে?`,
+        a: `ট্রানজ্যাকশন (Transaction) — এবং এর অপরিহার্য বৈশিষ্ট্য হলো অ্যাটমিসিটি (Atomicity)।`,
+        explain: `২০২২ প্রবিধানের DBMS সোর্স অনুযায়ী: অ্যাটমিসিটি হলো ডাটাবেস ব্যবস্থাপকের এমন একটি বৈশিষ্ট্য যা নিশ্চিত করে যে কোনো ট্রানজ্যাকশনের সবগুলো কাজ সম্পূর্ণরূপে সম্পন্ন হবে অথবা একটিও হবে না (All or Nothing)। এতে ডেটার অখণ্ডতা বজায় থাকে।`
+      },
+      {
+        q: `Existence Dependency বা অস্তিত্বের নির্ভরশীলতা বলতে কী বোঝায়?`,
+        a: `একটি ডেটা অবজেক্টের অস্তিত্ব বা টিকে থাকা সম্পূর্ণভাবে অন্য আরেকটি অবজেক্টের অস্তিত্বের ওপর নির্ভরশীল হওয়া।`,
+        explain: `সোর্স ম্যাটেরিয়ালের ব্যাখ্যা অনুযায়ী: প্যারেন্ট এন্টিটি না থাকলে চাইল্ড বা উইক এন্টিটির অস্তিত্ব থাকে না। ডাটাবেসের কাঠামো যৌক্তিকভাবে সাজানো ও ডেটাকে নির্ভরযোগ্য রাখার জন্য এটি একটি মৌলিক নিয়ম।`
+      },
+      {
+        q: `DDL এবং DML-এর মূল পার্থক্য কী?`,
+        a: `DDL (Data Definition Language) ডাটাবেসের কাঠামো বা স্কিমা তৈরি ও পরিবর্তন করে; DML (Data Manipulation Language) টেবিলের ভেতরের ডেটা সংযোজন, পরিবর্তন ও পুনরুদ্ধার করে।`,
+        explain: `DBMS নোটবুকের ইনফোগ্রাফিক অনুযায়ী: CREATE, ALTER, DROP হলো DDL কমান্ড যা টেবিলের গঠন নির্ধারণ করে; আর SELECT, INSERT, UPDATE, DELETE হলো DML কমান্ড যা রেকর্ডের ওপর কাজ করে।`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `ডাটাবেসে কাঠামো, ডেটা সম্পর্ক ও কনস্ট্রেইন্ট বর্ণনা করার কনসেপচুয়াল টুলকে কী বলা হয়?`,
+        options: [`ডাটা মডেল (Data Model)`, `অপারেটিং সিস্টেম`, `কম্পাইলার`, `ফাইল সিস্টেম`],
+        correctIdx: 0,
+        hint: `এটি ডেটা এবং তাদের মধ্যকার সম্পর্ককে নকশা আকারে প্রকাশ করে।`,
+        explain: `সোর্স অনুযায়ী: ডাটা মডেল হলো এমন একটি কনসেপচুয়াল টুল যার মাধ্যমে ডাটাবেসের কাঠামো, ডেটার মধ্যকার সম্পর্ক, ডেটা সেমান্টিকস এবং কনসিস্টেন্সি কনস্ট্রেইন্টগুলো বর্ণনা করা হয়।`
+      },
+      {
+        q: `DiplomaByte-এর কনটেন্ট কোন কারিকুলাম অনুযায়ী প্রস্তুত করা হয়েছে?`,
+        options: [`২০১৬ সিলেবাস`, `২০২২ প্রবিধান (২০২২ প্রবিধানের সিলেবাস)`, `২০১০ সিলেবাস`, `সিলেবাসের বাইরের ওয়েব আর্টিকেল`],
+        correctIdx: 1,
+        hint: `Probidhan নির্দেশিকায় সংশোধিত নামটি উল্লেখ রয়েছে।`,
+        explain: `প্রবিধান নির্দেশিকা অনুযায়ী: DiplomaByte-এর সব কনটেন্ট ২০২২ প্রবিধান অনুযায়ী তৈরি করা হয়েছে এবং এতে সিলেবাসের বাইরের কোনো অপ্রাসঙ্গিক তথ্য বা ফ্লাফিং রাখা হয়নি।`
+      },
+      {
+        q: `নোটবুকের নিরাপত্তার জন্য শিক্ষার্থীদের কোন ধরনের অ্যাক্সেস দেওয়া হয়?`,
+        options: [`পূর্ণ এডিটর অ্যাক্সেস`, `অ্যাডমিন অ্যাক্সেস`, `ভিউয়ার অ্যাক্সেস (Viewer Access)`, `কোনো অ্যাক্সেস নয়`],
+        correctIdx: 2,
+        hint: `যাতে শিক্ষার্থীরা কোনো ঝামেলা ছাড়াই আগে থেকে তৈরি কনটেন্ট দেখতে ও অনুশীলন করতে পারে।`,
+        explain: `নিরাপত্তার স্বার্থে এবং শিক্ষার্থীদের নতুন করে সোর্স আপলোড করার ঝামেলা এড়াতে ফ্রি ও পেইড প্রতিটি নোটবুকে কেবল ভিউয়ার অ্যাক্সেস দেওয়া হয়, যেখানে আগে থেকেই সব স্টুডিও কনটেন্ট প্রস্তুত থাকে।`
+      }
+    ];
+
+    const MINDMAP_DETAILS = {
+      storage: {
+        title: `নির্বাচিত টপিক: Physical Storage Media`,
+        body: `মাইন্ডম্যাপ থেকে Physical Storage Media-তে ক্লিক করলে NotebookLM চ্যাটে প্রবিধান অনুযায়ী প্রাইমারি (Cache, Main Memory), সেকেন্ডারি (Flash, Magnetic Disk) ও টার্শিয়ারি স্টোরেজের গতি, স্থায়িত্ব ও মূল্য তুলনা সংক্ষেপে চলে আসে—যা পরীক্ষার আগের রাতে দ্রুত রিভিশনে সাহায্য করে।`
+      },
+      dependency: {
+        title: `নির্বাচিত টপিক: Existence Dependency`,
+        body: `কোনো Weak Entity বা নির্ভরশীল রেকর্ড তখনই ডাটাবেসে থাকতে পারে যখন তার মূল বা Owner Entity বিদ্যমান থাকে। DiplomaByte-এ এই টপিকের ওপর অডিও বিতর্ক (Debate) এবং সচিত্র ভিডিও ওভারভিউ—দুটিই রয়েছে।`
+      },
+      ddldml: {
+        title: `নির্বাচিত টপিক: DDL বনাম DML কমান্ড কাঠামো`,
+        body: `DDL ডাটাবেসের স্কিমা ও কাঠামো নিয়ন্ত্রণ করে এবং DML প্রকৃত ডেটা ম্যানিপুলেট করে। নোটবুকে সংযুক্ত ইনফোগ্রাফিক ও ড্রাইভ লিংক থেকে শিক্ষার্থী সহজেই তুলনামূলক চার্ট জুম করে ও ডাউনলোড করে পড়তে পারে।`
+      },
+      datamodel: {
+        title: `নির্বাচিত টপিক: Data Model ও ER ডায়াগ্রাম`,
+        body: `একটি অনলাইন লাইব্রেরি সিস্টেমের জন্য শূন্য থেকে কীভাবে ডাটাবেস নকশা দাঁড় করাতে হয়—তা এনটিটি, অ্যাট্রিবিউট ও রিলেশনশিপ ডায়াগ্রামের মাধ্যমে অডিও Deep Dive ও মাইন্ডম্যাপে ধাপে ধাপে ব্যাখ্যা করা হয়েছে।`
+      }
+    };
+
+    const AUDIO_SCRIPTS = {
+      debate: [
+        { speaker: `হোস্ট ১`, text: `ডিবেটে স্বাগতম। আজ আমরা ডেটাবেজ ডিজাইনের একটি মৌলিক নিয়ম নিয়ে কথা বলব—Existence Dependency বা অস্তিত্বের নির্ভরশীলতা।` },
+        { speaker: `হোস্ট ২`, text: `এই নিয়মের মূল কথা হলো একটি ডেটা অবজেক্টের টিকে থাকা পুরোপুরি অন্য একটি অবজেক্টের ওপর নির্ভর করে। কিন্তু বাস্তব জগতের জটিলতার সামনে কি এই কঠোর নিয়ম আসলেই অপরিহার্য?` },
+        { speaker: `হোস্ট ১`, text: `অবশ্যই! কারণ ডাটাবেসের কাঠামোকে যৌক্তিকভাবে সাজানো এবং ডেটাকে নির্ভরযোগ্য রাখার জন্য এতিম বা অসংলগ্ন রেকর্ড তৈরি হওয়া আটকাতেই এই নিয়ম কাজ করে।` }
+      ],
+      deep: [
+        { speaker: `বক্তা ক`, text: `ডিপ ড্রাইভে স্বাগত। আজ আমরা ডেটাবেজের নকশা নিয়ে কথা বলব, যা আমাদের ডিজিটাল জীবনের প্রায় সবকিছুর পেছনে কাজ করে।` },
+        { speaker: `বক্তা খ`, text: `আমরা শুধু টেকনিক্যাল লেকচার দেব না—বরং চলুন শূন্য থেকে একটি অনলাইন লাইব্রেরি সিস্টেমের জন্য ডেটাবেস নকশা দাঁড় করানোর চেষ্টা করি।` },
+        { speaker: `বক্তা ক`, text: `এই যাত্রায় আমরা দেখব কীভাবে ডাটা মডেল এবং এনটিটি-রিলেশনশিপ ডায়াগ্রাম ব্যবহার করে বই, সদস্য ও লেনদেনের সম্পর্ক নিখুঁতভাবে সাজানো যায়।` }
+      ]
+    };
+
+    // =========================================================================
+    // State Variables (in-memory only)
+    // =========================================================================
+    let currentFcIdx = 0;
+    let fcGotIt = 0;
+    let fcMissed = 0;
+    let currentQuizIdx = 0;
+    let quizCorrectCount = 0;
+    let quizAnswered = false;
+    let currentAudioMode = 'debate';
+    let audioPlaying = false;
+    let audioLineIdx = 0;
+    let audioInterval = null;
+    let waveAnimId = null;
+    let wavePhase = 0;
+
+    // Three.js Hero Globals
+    let heroScene, heroCamera, heroRenderer;
+    let heroGroup, heroCoreMesh, heroOrbitRing1, heroOrbitRing2;
+    let heroModuleMeshes = [];
+    let heroLineMeshes = [];
+    let heroAutoSpin = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let p3dAutoSpin = heroAutoSpin;
+    let heroTargetRotX = 0.25, heroTargetRotY = 0.4;
+    let heroCurrentRotX = 0.25, heroCurrentRotY = 0.4;
+    let heroTargetCamPos = { x: 0, y: 1.6, z: 7.4 };
+    let heroRaycaster, heroMouse;
+    let heroIsDragging = false, heroPrevPointer = { x: 0, y: 0 };
+
+    // Three.js Portfolio Globals
+    let p3dScene, p3dCamera, p3dRenderer;
+    let p3dStackGroup;
+    let p3dIsDragging = false, p3dPrevPointer = { x: 0, y: 0 };
+    let p3dRotY = 0.5, p3dRotX = 0.32;
+    let activePortfolioId = `dbms`;
+
+    // =========================================================================
+    // Three.js #1: Hero 3D Knowledge Constellation
+    // =========================================================================
+    function initHeroThree() {
+      const container = document.getElementById('three-hero-viewport');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 500;
+      const height = container.clientHeight || 440;
+
+      heroScene = new THREE.Scene();
+      heroCamera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+      heroCamera.position.set(heroTargetCamPos.x, heroTargetCamPos.y, heroTargetCamPos.z);
+      heroCamera.lookAt(0, 0, 0);
+
+      heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      heroRenderer.setSize(width, height);
+      heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.appendChild(heroRenderer.domElement);
+
+      const cyanHex = getToken('--primary', '#63c7d6');
+      const sageHex = getToken('--tertiary', '#87d69b');
+      const amberHex = getToken('--data-3', '#e8b954');
+      const coralHex = getToken('--data-4', '#f08c70');
+      const outlineHex = getToken('--outline', '#38515c');
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+      heroScene.add(ambient);
+
+      const keyLight = new THREE.PointLight(cyanHex, 2.5, 25);
+      keyLight.position.set(4, 5, 5);
+      heroScene.add(keyLight);
+
+      const fillLight = new THREE.PointLight(sageHex, 1.8, 25);
+      fillLight.position.set(-5, -3, 4);
+      heroScene.add(fillLight);
+
+      heroGroup = new THREE.Group();
+      heroScene.add(heroGroup);
+
+      // Central Core: 2022 Probidhan Knowledge Crystal
+      const coreGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: cyanHex,
+        emissive: cyanHex,
+        emissiveIntensity: 0.25,
+        roughness: 0.25,
+        metalness: 0.4,
+        transparent: true,
+        opacity: 0.85,
+        flatShading: true
+      });
+      heroCoreMesh = new THREE.Mesh(coreGeo, coreMat);
+      heroCoreMesh.userData = { nodeKey: `core` };
+      heroGroup.add(heroCoreMesh);
+
+      const wireGeo = new THREE.IcosahedronGeometry(1.36, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: cyanHex,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.35
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      heroCoreMesh.add(wireMesh);
+
+      // Orbital Rings
+      const ringGeo1 = new THREE.TorusGeometry(2.55, 0.015, 12, 96);
+      const ringMat1 = new THREE.MeshBasicMaterial({ color: outlineHex, transparent: true, opacity: 0.75 });
+      heroOrbitRing1 = new THREE.Mesh(ringGeo1, ringMat1);
+      heroOrbitRing1.rotation.x = Math.PI / 2.4;
+      heroGroup.add(heroOrbitRing1);
+
+      const ringGeo2 = new THREE.TorusGeometry(3.1, 0.012, 12, 96);
+      const ringMat2 = new THREE.MeshBasicMaterial({ color: cyanHex, transparent: true, opacity: 0.3 });
+      heroOrbitRing2 = new THREE.Mesh(ringGeo2, ringMat2);
+      heroOrbitRing2.rotation.x = -Math.PI / 3;
+      heroOrbitRing2.rotation.y = Math.PI / 5;
+      heroGroup.add(heroOrbitRing2);
+
+      // 6 Satellite Studio Modules
+      const specs = [
+        { key: `audio`, angle: 0, radius: 2.55, y: 0.5, color: cyanHex, geo: new THREE.TorusGeometry(0.32, 0.11, 14, 32) },
+        { key: `video`, angle: Math.PI / 3, radius: 2.75, y: -0.65, color: cyanHex, geo: new THREE.ConeGeometry(0.36, 0.62, 4) },
+        { key: `flashcards`, angle: (2 * Math.PI) / 3, radius: 2.55, y: 0.75, color: sageHex, geo: new THREE.BoxGeometry(0.52, 0.36, 0.14) },
+        { key: `quiz`, angle: Math.PI, radius: 2.75, y: -0.45, color: sageHex, geo: new THREE.OctahedronGeometry(0.36, 0) },
+        { key: `mindmap`, angle: (4 * Math.PI) / 3, radius: 2.65, y: 0.4, color: amberHex, geo: new THREE.DodecahedronGeometry(0.35, 0) },
+        { key: `infographic`, angle: (5 * Math.PI) / 3, radius: 2.6, y: -0.6, color: coralHex, geo: new THREE.BoxGeometry(0.42, 0.54, 0.09) }
+      ];
+
+      specs.forEach(function (item) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: item.color,
+          emissive: item.color,
+          emissiveIntensity: 0.28,
+          roughness: 0.3,
+          metalness: 0.35
+        });
+        const mesh = new THREE.Mesh(item.geo, mat);
+        const px = Math.cos(item.angle) * item.radius;
+        const pz = Math.sin(item.angle) * item.radius;
+        mesh.position.set(px, item.y, pz);
+        mesh.userData = { nodeKey: item.key, baseY: item.y, angle: item.angle };
+        heroGroup.add(mesh);
+        heroModuleMeshes.push(mesh);
+
+        // Connection line to core
+        const pts = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(px, item.y, pz)];
+        const lGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lMat = new THREE.LineBasicMaterial({ color: item.color, transparent: true, opacity: 0.42 });
+        const line = new THREE.Line(lGeo, lMat);
+        heroGroup.add(line);
+        heroLineMeshes.push(line);
+      });
+
+      // Ambient Knowledge Particles
+      const pCount = 160;
+      const pPositions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPositions[i * 3] = (Math.random() - 0.5) * 14;
+        pPositions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        pPositions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+      const pMat = new THREE.PointsMaterial({ color: cyanHex, size: 0.055, transparent: true, opacity: 0.55 });
+      const points = new THREE.Points(pGeo, pMat);
+      heroScene.add(points);
+
+      heroRaycaster = new THREE.Raycaster();
+      heroMouse = new THREE.Vector2();
+
+      // Pointer interactions (drag orbit + click inspect)
+      let downPos = { x: 0, y: 0 };
+      container.addEventListener('pointerdown', function (e) {
+        heroIsDragging = true;
+        heroPrevPointer = { x: e.clientX, y: e.clientY };
+        downPos = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!heroIsDragging) return;
+        const dx = e.clientX - heroPrevPointer.x;
+        const dy = e.clientY - heroPrevPointer.y;
+        heroTargetRotY += dx * 0.008;
+        heroTargetRotX = Math.max(-0.9, Math.min(0.9, heroTargetRotX + dy * 0.006));
+        heroPrevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointerup', function (e) {
+        if (!heroIsDragging) return;
+        heroIsDragging = false;
+        const moveDist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+        if (moveDist < 6) {
+          handleHeroClick(e, container);
+        }
+      });
+
+      window.addEventListener('resize', handleResize);
+      animateHeroThree();
+    }
+
+    function handleHeroClick(e, container) {
+      if (!heroRaycaster || !heroCamera) return;
+      const rect = container.getBoundingClientRect();
+      heroMouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      heroMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      heroRaycaster.setFromCamera(heroMouse, heroCamera);
+
+      const targets = [heroCoreMesh].concat(heroModuleMeshes);
+      const hits = heroRaycaster.intersectObjects(targets, false);
+      if (hits.length > 0 && hits[0].object.userData && hits[0].object.userData.nodeKey) {
+        updateNodeInspector(hits[0].object.userData.nodeKey);
+      }
+    }
+
+    function updateNodeInspector(key) {
+      const info = HERO_NODES[key] || HERO_NODES.core;
+      const tEl = document.getElementById('inspector-title');
+      const tagEl = document.getElementById('inspector-tag');
+      const dEl = document.getElementById('inspector-desc');
+      if (tEl) tEl.textContent = info.title;
+      if (tagEl) tagEl.textContent = info.tag;
+      if (dEl) dEl.textContent = info.desc;
+
+      heroModuleMeshes.forEach(function (m) {
+        const isHit = m.userData.nodeKey === key;
+        m.scale.setScalar(isHit ? 1.35 : 1.0);
+        if (m.material) m.material.emissiveIntensity = isHit ? 0.7 : 0.28;
+      });
+    }
+
+    function setHeroCameraPreset(preset, btn) {
+      const allBtns = document.querySelectorAll('.stage-controls .btn-pill[id^="cam-btn-"]:not(#cam-btn-spin)');
+      allBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      const badge = document.getElementById('hero-camera-mode');
+      if (preset === 'all') {
+        heroTargetCamPos = { x: 0, y: 1.6, z: 7.4 };
+        heroTargetRotX = 0.25;
+        updateNodeInspector('core');
+        if (badge) badge.textContent = `পূর্ণাঙ্গ ৩ডি দৃশ্য`;
+      } else if (preset === 'audio') {
+        heroTargetCamPos = { x: 1.8, y: 0.9, z: 5.3 };
+        heroTargetRotY = -0.35;
+        updateNodeInspector('audio');
+        if (badge) badge.textContent = `ফোকাস: অডিও ও ভিডিও`;
+      } else if (preset === 'active') {
+        heroTargetCamPos = { x: -2.0, y: 1.2, z: 5.2 };
+        heroTargetRotY = 2.4;
+        updateNodeInspector('flashcards');
+        if (badge) badge.textContent = `ফোকাস: ফ্ল্যাশকার্ড ও কুইজ`;
+      } else if (preset === 'visual') {
+        heroTargetCamPos = { x: 0.4, y: 2.1, z: 5.4 };
+        heroTargetRotY = 4.2;
+        updateNodeInspector('mindmap');
+        if (badge) badge.textContent = `ফোকাস: মাইন্ডম্যাপ ও ইনফোগ্রাফিক`;
+      }
+    }
+
+    function toggleHeroSpin(btn) {
+      heroAutoSpin = !heroAutoSpin;
+      if (btn) {
+        btn.textContent = heroAutoSpin ? `অটো-ঘূর্ণন: চালু` : `অটো-ঘূর্ণন: বন্ধ`;
+        btn.classList.toggle('active', heroAutoSpin);
+      }
+    }
+
+    let heroClockTime = 0;
+    function animateHeroThree() {
+      requestAnimationFrame(animateHeroThree);
+      if (!heroRenderer || !heroScene || !heroCamera) return;
+
+      heroClockTime += 0.016;
+      if (heroAutoSpin && !heroIsDragging) {
+        heroTargetRotY += 0.004;
+      }
+
+      heroCurrentRotX += (heroTargetRotX - heroCurrentRotX) * 0.08;
+      heroCurrentRotY += (heroTargetRotY - heroCurrentRotY) * 0.08;
+
+      if (heroGroup) {
+        heroGroup.rotation.x = heroCurrentRotX;
+        heroGroup.rotation.y = heroCurrentRotY;
+      }
+      if (heroCoreMesh) {
+        heroCoreMesh.rotation.y += 0.007;
+        heroCoreMesh.rotation.z += 0.003;
+      }
+      if (heroOrbitRing2) {
+        heroOrbitRing2.rotation.z += 0.003;
+      }
+
+      heroModuleMeshes.forEach(function (m, idx) {
+        m.position.y = m.userData.baseY + Math.sin(heroClockTime * 1.6 + idx) * 0.12;
+        m.rotation.y += 0.012;
+        m.rotation.x += 0.006;
+      });
+
+      heroCamera.position.x += (heroTargetCamPos.x - heroCamera.position.x) * 0.06;
+      heroCamera.position.y += (heroTargetCamPos.y - heroCamera.position.y) * 0.06;
+      heroCamera.position.z += (heroTargetCamPos.z - heroCamera.position.z) * 0.06;
+      heroCamera.lookAt(0, 0, 0);
+
+      heroRenderer.render(heroScene, heroCamera);
+    }
+
+    // =========================================================================
+    // Three.js #2: Interactive 3D Portfolio Stack Showcase
+    // =========================================================================
+    function initPortfolioThree() {
+      const container = document.getElementById('three-portfolio-viewport');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 440;
+      const height = container.clientHeight || 360;
+
+      p3dScene = new THREE.Scene();
+      p3dCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      p3dCamera.position.set(0, 1.8, 5.4);
+      p3dCamera.lookAt(0, 0, 0);
+
+      p3dRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      p3dRenderer.setSize(width, height);
+      p3dRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      container.appendChild(p3dRenderer.domElement);
+
+      p3dScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+      const pLight = new THREE.PointLight(0xffffff, 2.0, 20);
+      pLight.position.set(3, 5, 4);
+      p3dScene.add(pLight);
+
+      p3dStackGroup = new THREE.Group();
+      p3dScene.add(p3dStackGroup);
+
+      buildPortfolioStackMesh(PORTFOLIO_DATA[0]);
+
+      container.addEventListener('pointerdown', function (e) {
+        p3dIsDragging = true;
+        p3dPrevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!p3dIsDragging) return;
+        p3dRotY += (e.clientX - p3dPrevPointer.x) * 0.01;
+        p3dRotX = Math.max(-0.5, Math.min(0.85, p3dRotX + (e.clientY - p3dPrevPointer.y) * 0.008));
+        p3dPrevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointerup', function () {
+        p3dIsDragging = false;
+      });
+
+      animatePortfolioThree();
+    }
+
+    function buildPortfolioStackMesh(item) {
+      if (!p3dStackGroup || typeof THREE === 'undefined') return;
+      while (p3dStackGroup.children.length > 0) {
+        p3dStackGroup.remove(p3dStackGroup.children[0]);
+      }
+
+      const accentColor = getToken(item.colorToken, '#63c7d6');
+      const surfaceColor = getToken('--surface-container-high', '#1c2a30');
+      const layers = item.layerCount || 4;
+
+      // Stacked 3D notebook slabs representing Studio layers
+      for (let i = 0; i < layers; i++) {
+        const yPos = (i - (layers - 1) / 2) * 0.34;
+        const w = 2.4 - i * 0.12;
+        const d = 1.75 - i * 0.08;
+        const geo = new THREE.BoxGeometry(w, 0.14, d);
+        const isTop = i === layers - 1;
+        const mat = new THREE.MeshStandardMaterial({
+          color: isTop ? accentColor : surfaceColor,
+          emissive: accentColor,
+          emissiveIntensity: isTop ? 0.32 : 0.08,
+          roughness: 0.35,
+          metalness: 0.3
+        });
+        const slab = new THREE.Mesh(geo, mat);
+        slab.position.y = yPos;
+        slab.rotation.y = i * 0.08;
+        p3dStackGroup.add(slab);
+
+        const edges = new THREE.EdgesGeometry(geo);
+        const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({
+          color: accentColor,
+          transparent: true,
+          opacity: isTop ? 0.9 : 0.45
+        }));
+        slab.add(line);
+      }
+
+      // Floating indicator prism above stack
+      const prismGeo = new THREE.OctahedronGeometry(0.28, 0);
+      const prismMat = new THREE.MeshStandardMaterial({
+        color: accentColor,
+        emissive: accentColor,
+        emissiveIntensity: 0.45
+      });
+      const prism = new THREE.Mesh(prismGeo, prismMat);
+      prism.position.y = (layers * 0.34) / 2 + 0.55;
+      prism.userData = { isPrism: true, baseY: prism.position.y };
+      p3dStackGroup.add(prism);
+    }
+
+    let p3dClock = 0;
+    function animatePortfolioThree() {
+      requestAnimationFrame(animatePortfolioThree);
+      if (!p3dRenderer || !p3dScene || !p3dCamera || !p3dStackGroup) return;
+
+      p3dClock += 0.02;
+      if (!p3dIsDragging && p3dAutoSpin) {
+        p3dRotY += 0.005;
+      }
+      p3dStackGroup.rotation.y = p3dRotY;
+      p3dStackGroup.rotation.x = p3dRotX;
+
+      p3dStackGroup.children.forEach(function (child) {
+        if (child.userData && child.userData.isPrism) {
+          child.position.y = child.userData.baseY + Math.sin(p3dClock * 1.8) * 0.1;
+          child.rotation.y += 0.03;
+        }
+      });
+
+      p3dRenderer.render(p3dScene, p3dCamera);
+    }
+
+    function handleResize() {
+      const hc = document.getElementById('three-hero-viewport');
+      if (hc && heroRenderer && heroCamera) {
+        const w = hc.clientWidth || 500;
+        const h = hc.clientHeight || 440;
+        heroCamera.aspect = w / h;
+        heroCamera.updateProjectionMatrix();
+        heroRenderer.setSize(w, h);
+      }
+      const pc = document.getElementById('three-portfolio-viewport');
+      if (pc && p3dRenderer && p3dCamera) {
+        const pw = pc.clientWidth || 440;
+        const ph = pc.clientHeight || 360;
+        p3dCamera.aspect = pw / ph;
+        p3dCamera.updateProjectionMatrix();
+        p3dRenderer.setSize(pw, ph);
+      }
+    }
+
+    // =========================================================================
+    // Portfolio Filtering & Selection
+    // =========================================================================
+    function renderPortfolioList(filterKey) {
+      const list = document.getElementById('portfolio-list');
+      if (!list) return;
+      list.innerHTML = '';
+
+      const filtered = PORTFOLIO_DATA.filter(function (item) {
+        if (filterKey === 'all') return true;
+        return item.category.indexOf(filterKey) !== -1;
+      });
+
+      if (filtered.length === 0) return;
+      if (!filtered.some(function (i) { return i.id === activePortfolioId; })) {
+        activePortfolioId = filtered[0].id;
+        selectPortfolioItem(activePortfolioId);
+      }
+
+      filtered.forEach(function (item) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'panel portfolio-item' + (item.id === activePortfolioId ? ' selected' : '');
+        btn.setAttribute('role', 'listitem');
+        btn.onclick = function () { selectPortfolioItem(item.id); };
+
+        btn.innerHTML = `
+          <div class="portfolio-item-head">
+            <span class="data-label">${item.semester}</span>
+            <span class="status-chip">${item.badge}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">${item.summary}</p>
+        `;
+        list.appendChild(btn);
+      });
+    }
+
+    function filterPortfolio(filterKey, btn) {
+      const btns = document.querySelectorAll('#portfolio .filter-row .btn-pill');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      renderPortfolioList(filterKey);
+    }
+
+    function selectPortfolioItem(id) {
+      activePortfolioId = id;
+      const item = PORTFOLIO_DATA.find(function (d) { return d.id === id; }) || PORTFOLIO_DATA[0];
+
+      const titleEl = document.getElementById('p3d-title');
+      const sumEl = document.getElementById('p3d-summary');
+      const badgeEl = document.getElementById('p3d-badge');
+      const subEl = document.getElementById('p3d-sublabel');
+      const featEl = document.getElementById('p3d-features');
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (sumEl) sumEl.textContent = item.summary;
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (subEl) subEl.textContent = item.semester;
+      if (featEl) {
+        featEl.innerHTML = item.features.map(function (f) {
+          return `<span class="tag-item">${f}</span>`;
+        }).join('');
+      }
+
+      buildPortfolioStackMesh(item);
+
+      const cards = document.querySelectorAll('#portfolio-list .portfolio-item');
+      cards.forEach(function (card) {
+        const h3 = card.querySelector('h3');
+        card.classList.toggle('selected', h3 && h3.textContent === item.title);
+      });
+    }
+
+    // =========================================================================
+    // Sandbox: Tabs, Flashcards, Quiz, Mindmap, Audio Simulator
+    // =========================================================================
+    function switchSandboxTab(tabName, btn) {
+      const tabBtns = document.querySelectorAll('.sandbox-tabs .btn-pill');
+      tabBtns.forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+
+      const panels = document.querySelectorAll('.sandbox-panel');
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+    }
+
+    function renderFlashcard() {
+      const card = FLASHCARDS[currentFcIdx];
+      const qEl = document.getElementById('fc-question');
+      const aEl = document.getElementById('fc-answer-text');
+      const boxEl = document.getElementById('fc-answer-box');
+      const cntEl = document.getElementById('fc-counter');
+      const expEl = document.getElementById('fc-explain-output');
+
+      if (qEl) qEl.textContent = card.q;
+      if (aEl) aEl.textContent = card.a;
+      if (boxEl) boxEl.classList.remove('visible');
+      if (cntEl) cntEl.textContent = `কার্ড ${currentFcIdx + 1} / ${FLASHCARDS.length}`;
+      if (expEl) expEl.textContent = `কোনো ফ্ল্যাশকার্ডের উত্তর না বুঝলে উপরের "EXPLAIN ব্যাখ্যা দেখুন" বাটনে চাপ দিন—এআই প্রবিধানের নির্ধারিত সোর্স থেকেই সহজ ব্যাখ্যা দেখাবে।`;
+      updateFcScore();
+    }
+
+    function updateFcScore() {
+      const lbl = document.getElementById('fc-score-label');
+      if (lbl) lbl.textContent = `আয়ত্ত হয়েছে: ${fcGotIt} · পুনরায় দেখা বাকি: ${fcMissed}`;
+    }
+
+    function toggleFlashcardAnswer() {
+      const boxEl = document.getElementById('fc-answer-box');
+      if (boxEl) boxEl.classList.toggle('visible');
+    }
+
+    function markFlashcard(gotIt) {
+      if (gotIt) { fcGotIt++; } else { fcMissed++; }
+      updateFcScore();
+      nextFlashcard();
+    }
+
+    function nextFlashcard() {
+      currentFcIdx = (currentFcIdx + 1) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    function triggerFlashcardExplain() {
+      const card = FLASHCARDS[currentFcIdx];
+      const boxEl = document.getElementById('fc-answer-box');
+      const expEl = document.getElementById('fc-explain-output');
+      if (boxEl) boxEl.classList.add('visible');
+      if (expEl) expEl.innerHTML = `<strong style="color: var(--primary);">সোর্স-ভিত্তিক বিশ্লেষণ:</strong> ${card.explain}`;
+    }
+
+    function renderQuiz() {
+      const item = QUIZ_QUESTIONS[currentQuizIdx];
+      quizAnswered = false;
+      const qEl = document.getElementById('quiz-question');
+      const pEl = document.getElementById('quiz-progress');
+      const optWrap = document.getElementById('quiz-options');
+      const hintBox = document.getElementById('quiz-hint-box');
+      const expEl = document.getElementById('quiz-explain-output');
+
+      if (qEl) qEl.textContent = item.q;
+      if (pEl) pEl.textContent = `প্রশ্ন ${currentQuizIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+      if (hintBox) {
+        hintBox.style.display = 'none';
+        hintBox.textContent = item.hint;
+      }
+      if (expEl) {
+        expEl.textContent = `সঠিক বা ভুল যেকোনো অপশন নির্বাচনের পর EXPLAIN অপশনে ক্লিক করলে উত্তরের পেছনের মূল যুক্তি ও সিলেবাস রেফারেন্স দেখতে পাবেন।`;
+      }
+      if (optWrap) {
+        optWrap.innerHTML = '';
+        item.options.forEach(function (optText, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.textContent = optText;
+          btn.onclick = function () { answerQuiz(idx, btn); };
+          optWrap.appendChild(btn);
+        });
+      }
+    }
+
+    function answerQuiz(idx, btn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = QUIZ_QUESTIONS[currentQuizIdx];
+      const allBtns = document.querySelectorAll('#quiz-options .quiz-option');
+      if (idx === item.correctIdx) {
+        btn.classList.add('correct');
+        quizCorrectCount++;
+      } else {
+        btn.classList.add('wrong');
+        if (allBtns[item.correctIdx]) allBtns[item.correctIdx].classList.add('correct');
+      }
+      const sEl = document.getElementById('quiz-score');
+      if (sEl) sEl.textContent = `সঠিক স্কোর: ${quizCorrectCount}`;
+      triggerQuizExplain();
+    }
+
+    function showQuizHint() {
+      const hintBox = document.getElementById('quiz-hint-box');
+      if (hintBox) hintBox.style.display = 'block';
+    }
+
+    function triggerQuizExplain() {
+      const item = QUIZ_QUESTIONS[currentQuizIdx];
+      const expEl = document.getElementById('quiz-explain-output');
+      if (expEl) {
+        expEl.innerHTML = `<strong style="color: var(--tertiary);">EXPLAIN উত্তর:</strong> ${item.explain}`;
+      }
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIdx = (currentQuizIdx + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+    }
+
+    function resetQuizDemo() {
+      currentQuizIdx = 0;
+      quizCorrectCount = 0;
+      const sEl = document.getElementById('quiz-score');
+      if (sEl) sEl.textContent = `সঠিক স্কোর: ০`;
+      renderQuiz();
+    }
+
+    function selectMindmapNode(key, btn) {
+      const btns = document.querySelectorAll('.mindmap-node-btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      const data = MINDMAP_DETAILS[key] || MINDMAP_DETAILS.storage;
+      const tEl = document.getElementById('mm-chat-topic');
+      const rEl = document.getElementById('mm-chat-response');
+      if (tEl) tEl.textContent = data.title;
+      if (rEl) rEl.textContent = data.body;
+    }
+
+    // Audio Simulator
+    function renderAudioTranscript() {
+      const feed = document.getElementById('audio-transcript-feed');
+      const lines = AUDIO_SCRIPTS[currentAudioMode] || AUDIO_SCRIPTS.debate;
+      const timerEl = document.getElementById('audio-timer');
+      if (timerEl) timerEl.textContent = `লাইন ${audioLineIdx + 1} / ${lines.length}`;
+      if (!feed) return;
+      feed.innerHTML = '';
+      lines.forEach(function (line, i) {
+        const div = document.createElement('div');
+        div.className = 'transcript-line' + (i === audioLineIdx ? ' active-line' : '');
+        div.innerHTML = `<strong style="color: var(--primary);">${line.speaker}:</strong> <span>${line.text}</span>`;
+        feed.appendChild(div);
+      });
+    }
+
+    function setAudioMode(mode, btn) {
+      currentAudioMode = mode;
+      audioLineIdx = 0;
+      const modeBtns = document.querySelectorAll('#tab-audio .btn-pill[id^="btn-mode-"]');
+      modeBtns.forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+
+      const lbl = document.getElementById('audio-mode-label');
+      if (lbl) lbl.textContent = mode === 'debate' ? `ফরম্যাট: Debate (বিতর্ক)` : `ফরম্যাট: Deep Dive (বিস্তারিত)`;
+      renderAudioTranscript();
+    }
+
+    function toggleAudioSim() {
+      audioPlaying = !audioPlaying;
+      const btn = document.getElementById('btn-audio-play');
+      if (btn) {
+        btn.innerHTML = audioPlaying
+          ? `<i data-lucide="pause" aria-hidden="true"></i><span>বিরতি দিন</span>`
+          : `<i data-lucide="play" aria-hidden="true"></i><span>অডিও প্রিভিউ চালান</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      if (audioPlaying) {
+        clearInterval(audioInterval);
+        audioInterval = setInterval(function () {
+          const lines = AUDIO_SCRIPTS[currentAudioMode];
+          audioLineIdx = (audioLineIdx + 1) % lines.length;
+          renderAudioTranscript();
+        }, 2800);
+        startWaveformLoop();
+      } else {
+        clearInterval(audioInterval);
+        drawWaveformFrame(false);
+      }
+    }
+
+    function startWaveformLoop() {
+      cancelAnimationFrame(waveAnimId);
+      function tick() {
+        if (!audioPlaying) return;
+        wavePhase += 0.08;
+        drawWaveformFrame(true);
+        waveAnimId = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function drawWaveformFrame(isActive) {
+      const canvas = document.getElementById('audio-waveform');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 400;
+      canvas.height = canvas.offsetHeight || 110;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const barCount = 38;
+      const gap = canvas.width / barCount;
+      const primaryColor = getToken('--primary', '#63c7d6');
+      const mutedColor = getToken('--outline', '#38515c');
+
+      for (let i = 0; i < barCount; i++) {
+        const amp = isActive
+          ? (0.28 + 0.65 * Math.abs(Math.sin(wavePhase + i * 0.42)))
+          : (0.18 + 0.16 * Math.abs(Math.sin(i * 0.55)));
+        const h = Math.max(6, amp * (canvas.height - 20));
+        const x = i * gap + gap * 0.22;
+        const y = (canvas.height - h) / 2;
+        ctx.fillStyle = isActive ? primaryColor : mutedColor;
+        ctx.fillRect(x, y, Math.max(3, gap * 0.56), h);
+      }
+    }
+
+    // =========================================================================
+    // Chart.js: Learning Retention Comparison
+    // =========================================================================
+    function initRetentionChart() {
+      const canvas = document.getElementById('retention-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const ctx = canvas.getContext('2d');
+      const cyan = getToken('--data-1', '#63c7d6');
+      const sage = getToken('--data-2', '#87d69b');
+      const contextColor = getToken('--data-context', '#415861');
+      const textMuted = getToken('--on-surface-variant', '#94a8b0');
+      const gridColor = getToken('--outline-variant', '#213138');
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [
+            `শুধু পড়া (পাঠ্যবই)`,
+            `দেখা ও শোনা (ভিডিও ও অডিও)`,
+            `সক্রিয় অনুশীলন ও বোঝানো (কুইজ, মাইন্ডম্যাপ)`
+          ],
+          datasets: [{
+            label: `স্মৃতিতে ধারণের অনুপাত (%)`,
+            data: [10, 50, 90],
+            backgroundColor: [contextColor, cyan, sage],
+            borderRadius: 4,
+            barThickness: 34
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return ` ধারণের হার: ${context.parsed.x}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: gridColor },
+              ticks: {
+                color: textMuted,
+                callback: function (v) { return v + '%'; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textMuted }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // Copy URL Utility (No window.open / alert)
+    // =========================================================================
+    function copyPlatformUrl(inputId) {
+      const input = document.getElementById(inputId);
+      const status = document.getElementById('copy-status');
+      if (!input) return;
+
+      const textVal = input.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textVal).then(function () {
+          if (status) status.textContent = `"${textVal}" ক্লিপবোর্ডে কপি করা হয়েছে।`;
+        }).catch(function () {
+          input.select();
+          if (status) status.textContent = `ঠিকানা সিলেক্ট করা হয়েছে—Ctrl+C দিয়ে কপি করুন।`;
+        });
+      } else {
+        input.select();
+        if (status) status.textContent = `ঠিকানা সিলেক্ট করা হয়েছে—Ctrl+C দিয়ে কপি করুন।`;
+      }
+    }
+
+    // =========================================================================
+    // Scroll Reveal Observer
+    // =========================================================================
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function (el) { obs.observe(el); });
+    }
+
+    // =========================================================================
+    // Boot
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) window.lucide.createIcons();
+      const spinBtn = document.getElementById('cam-btn-spin');
+      if (spinBtn) {
+        spinBtn.textContent = heroAutoSpin ? `অটো-ঘূর্ণন: চালু` : `অটো-ঘূর্ণন: বন্ধ`;
+        spinBtn.classList.toggle('active', heroAutoSpin);
+      }
+      initHeroThree();
+      initPortfolioThree();
+      renderPortfolioList('all');
+      selectPortfolioItem('dbms');
+      renderFlashcard();
+      renderQuiz();
+      selectMindmapNode('storage', document.querySelector('.mindmap-node-btn'));
+      renderAudioTranscript();
+      drawWaveformFrame(false);
+      initRetentionChart();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
